@@ -8,12 +8,13 @@
 
 ## Project Structure
 
-All files are at the top level. Update this list as files are added.
+Update this list as files are added.
 
 - `CLAUDE.md`: these instructions
 - `index.html`: the page, with every lesson and quiz
-- `styles.css`: layout and the light and dark themes
+- `styles.css`: the "Tea house" design, with the light and dark themes
 - `script.js`: lesson switching, quizzes, and the theme toggle
+- `fonts/`: the two fonts and their licenses
 
 ## Key Requirements
 

@@ -1,41 +1,73 @@
-/* Plain styling for now: just enough for layout, readability and themes. */
+/* "Tea house" design: strong blue and marigold, rounded cards. */
+
+/* ---------- Fonts (stored in the fonts folder) ---------- */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* ---------- Colours ---------- */
 
 /* Light theme (the default) */
 :root {
   color-scheme: light;
   --background: #ffffff;
-  --text: #1a1a1a;
-  --border: #767676;
-  --panel: #f2f2f2;
-  --link: #0645ad;
-  --correct: #0a6b22;
+  --panel: #eff3fb;
+  --text: #14204a;
+  --muted: #4b5680;
+  --accent: #1f3fa8;
+  --on-accent: #ffffff;
+  --header: #1f3fa8;
+  --line: #c9d2ea;
+  --note: #fff0c7;
+  --correct: #0b6a3c;
   --incorrect: #b00020;
+
+  /* The same in both themes */
+  --marigold: #f5b82e;
+  --on-marigold: #14204a;
+
+  --heading-font: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --text-font: "Figtree", "Segoe UI", system-ui, sans-serif;
 }
 
 /* Dark theme */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #181818;
-  --text: #eeeeee;
-  --border: #8c8c8c;
-  --panel: #262626;
-  --link: #9ac1ff;
-  --correct: #7ddb93;
-  --incorrect: #ff9d9d;
+  --background: #0e1530;
+  --panel: #1a2348;
+  --text: #eef1fc;
+  --muted: #b0badf;
+  --accent: #a9bdff;
+  --on-accent: #0e1530;
+  --header: #1a2f7a;
+  --line: #364274;
+  --note: #3a3110;
+  --correct: #7ddba0;
+  --incorrect: #ffa3a3;
 }
+
+/* ---------- Basics ---------- */
 
 * {
   box-sizing: border-box;
 }
 
 body {
-  max-width: 45rem;
-  margin: 0 auto;
-  padding: 1rem;
+  margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
+  font: 1.125rem/1.6 var(--text-font);
 }
 
 /* Keeps hidden items hidden even where a rule below sets "display" */
@@ -43,20 +75,69 @@ body {
   display: none !important;
 }
 
+/* Read aloud by screen readers but not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  margin: 0;
+  font-family: var(--heading-font);
+  text-wrap: balance;
 }
 
-a {
-  color: var(--link);
+h3 {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Lesson titles take focus so screen readers announce them; no box needed */
+h2:focus,
+main:focus {
+  outline: none;
 }
 
 button {
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 1.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .skip-link {
@@ -66,84 +147,352 @@ button {
 
 .skip-link:focus {
   position: static;
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: var(--accent);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--header);
+  color: #ffffff;
+}
+
+.site-header-inner,
+nav,
+main,
+footer p {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+.site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem 2.5rem;
+  padding-top: 2rem;
+}
+
+.site-title {
+  flex: 1 1 27rem;
+  min-width: 0;
+  padding-bottom: 1rem;
+}
+
+.site-title h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.site-title p {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.25rem;
+}
+
+.site-header button {
+  border-color: #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+
+.site-header :focus-visible {
+  outline-color: var(--marigold);
+}
+
+.mountains {
+  display: block;
+  flex: 1 1 18rem;
+  min-width: 0;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+/* ---------- Lesson menu ---------- */
+
+nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+  counter-reset: lesson;
+}
+
+nav li {
+  display: flex;
+  flex: 1 1 16.5rem;
+  margin: 0;
+  counter-increment: lesson;
 }
 
 nav a {
-  display: inline-block;
-  vertical-align: top;
-  padding: 0.35rem 0;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.25rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.875rem;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+nav a::before {
+  content: counter(lesson);
+  font: 800 1.75rem/1 var(--heading-font);
+}
+
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 nav a[aria-current] {
-  color: var(--text);
-  font-weight: bold;
+  background: var(--marigold);
+  color: var(--on-marigold);
+}
+
+/* ---------- Lessons ---------- */
+
+main {
+  padding-bottom: 2.5rem;
 }
 
 .lesson {
-  border-top: 1px solid var(--border);
+  padding-top: 3rem;
 }
 
+.lesson-number {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.lesson h2 {
+  max-width: 49rem;
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(2.25rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.intro {
+  max-width: 49rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.intro p + p {
+  margin-top: 0.75rem;
+}
+
+.cards,
+.questions {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cards,
 .plain-terms {
-  margin: 1.5rem 0;
-  padding: 0.25rem 1rem;
+  margin-top: 1.75rem;
+}
+
+.card,
+.plain-terms {
+  padding: 1.6rem;
+  border-radius: 1.25rem;
+}
+
+.card {
+  position: relative;
   background: var(--panel);
 }
 
+.card h3,
+.plain-terms h3 {
+  margin-bottom: 0.75rem;
+}
+
+/* The marigold "Day 8" label, on its own line above the title */
+.day {
+  display: block;
+  width: fit-content;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 1.25rem;
+  background: var(--marigold);
+  color: var(--on-marigold);
+  font: 700 1rem/1.4 var(--text-font);
+}
+
+.height {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.card-text {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.75rem 2.5rem;
+}
+
+.plain-terms {
+  background: var(--note);
+}
+
+/* ---------- Quizzes ---------- */
+
+.quiz {
+  margin-top: 2.5rem;
+}
+
+.quiz h3 {
+  margin-bottom: 1.25rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
 .question {
-  margin-bottom: 1.5rem;
+  min-width: 0;
+  padding: 1.6rem;
+  border: 2px solid var(--line);
+  border-radius: 1.25rem;
 }
 
 .question fieldset {
+  display: grid;
+  gap: 0.625rem;
   min-width: 0;
-  margin: 0 0 0.75rem;
-  border: 1px solid var(--border);
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.question legend {
+  margin-bottom: 0.9rem;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .question label {
-  display: block;
-  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.875rem;
+  cursor: pointer;
 }
 
-.feedback {
-  margin-bottom: 0;
-  font-weight: bold;
+.question label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--note);
+}
+
+.question input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.feedback:not(:empty) {
+  margin-top: 1rem;
+  font-weight: 700;
 }
 
 .feedback.correct {
   color: var(--correct);
 }
 
+.feedback.correct:not(:empty)::before {
+  content: "✓ " / "";
+}
+
 .feedback.incorrect {
   color: var(--incorrect);
 }
 
-.explanation {
-  margin-top: 0;
-}
+/* ---------- Previous and next buttons, footer ---------- */
 
 .lesson-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin: 2rem 0;
+  margin-top: 1.75rem;
+}
+
+.lesson-buttons button {
+  padding-inline: 1.1rem;
+}
+
+#previous {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* Keeps "Next lesson" on the right, even when it is the only button */
+#next {
+  margin-left: auto;
 }
 
 footer {
-  border-top: 1px solid var(--border);
+  background: var(--panel);
 }
 
-/* Tablet and desktop: lesson links in two columns */
-@media (min-width: 40rem) {
-  body {
-    padding: 2rem;
+footer p {
+  padding-block: 1.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ---------- Wider screens ---------- */
+
+/* Large phones and up: the height moves to the card's top right corner */
+@media (min-width: 26rem) {
+  .height {
+    position: absolute;
+    top: 1.8rem;
+    right: 1.6rem;
+    margin: 0;
+  }
+}
+
+/* Tablet and desktop: cards and quiz questions side by side */
+@media (min-width: 48rem) {
+  .cards,
+  .questions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  nav ol {
+  /* A last card without a partner fills the row */
+  .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .card:last-child:nth-child(odd) ul {
     columns: 2;
-    column-gap: 3rem;
+    column-gap: 2.5rem;
   }
 
-  nav li {
+  .card:last-child:nth-child(odd) li {
     break-inside: avoid;
   }
 }
