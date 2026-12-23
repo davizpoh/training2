@@ -8,9 +8,12 @@
 
 ## Project Structure
 
-The repository is nearly empty for now. Update this list as files are added.
+All files are at the top level. Update this list as files are added.
 
-- `CLAUDE.md`: these instructions (top level)
+- `CLAUDE.md`: these instructions
+- `index.html`: the page, with every lesson and quiz
+- `styles.css`: layout and the light and dark themes
+- `script.js`: lesson switching, quizzes, and the theme toggle
 
 ## Key Requirements
 

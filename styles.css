@@ -1,0 +1,149 @@
+/* Plain styling for now: just enough for layout, readability and themes. */
+
+/* Light theme (the default) */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --text: #1a1a1a;
+  --border: #767676;
+  --panel: #f2f2f2;
+  --link: #0645ad;
+  --correct: #0a6b22;
+  --incorrect: #b00020;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #181818;
+  --text: #eeeeee;
+  --border: #8c8c8c;
+  --panel: #262626;
+  --link: #9ac1ff;
+  --correct: #7ddb93;
+  --incorrect: #ff9d9d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* Keeps hidden items hidden even where a rule below sets "display" */
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+a {
+  color: var(--link);
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip-link:focus {
+  position: static;
+}
+
+nav a {
+  display: inline-block;
+  vertical-align: top;
+  padding: 0.35rem 0;
+}
+
+nav a[aria-current] {
+  color: var(--text);
+  font-weight: bold;
+}
+
+.lesson {
+  border-top: 1px solid var(--border);
+}
+
+.plain-terms {
+  margin: 1.5rem 0;
+  padding: 0.25rem 1rem;
+  background: var(--panel);
+}
+
+.question {
+  margin-bottom: 1.5rem;
+}
+
+.question fieldset {
+  min-width: 0;
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.question label {
+  display: block;
+  padding: 0.5rem 0;
+}
+
+.feedback {
+  margin-bottom: 0;
+  font-weight: bold;
+}
+
+.feedback.correct {
+  color: var(--correct);
+}
+
+.feedback.incorrect {
+  color: var(--incorrect);
+}
+
+.explanation {
+  margin-top: 0;
+}
+
+.lesson-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+}
+
+/* Tablet and desktop: lesson links in two columns */
+@media (min-width: 40rem) {
+  body {
+    padding: 2rem;
+  }
+
+  nav ol {
+    columns: 2;
+    column-gap: 3rem;
+  }
+
+  nav li {
+    break-inside: avoid;
+  }
+}
